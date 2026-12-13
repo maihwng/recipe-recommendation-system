@@ -1,0 +1,20 @@
+{
+    "user_id": "Linh",
+    "age": 21,
+    "gender": "Nữ",
+    "weight": 46.0,
+    "height": 160.0,
+    "goal": "Bình thường",
+    "preferred_cuisine": "vietnamese",
+    "dietary_restrictions": [],
+    "created_at": "2026-06-14 15:11:27",
+    "features": {
+        "bmi": 17.97,
+        "bmi_label": "Gầy",
+        "ideal_weight": {
+            "ideal_weight": 54.0,
+            "min_weight": 48.0,
+            "max_weight": 60.0
+        }
+    }
+}

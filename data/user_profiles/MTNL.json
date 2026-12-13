@@ -1,0 +1,20 @@
+{
+    "user_id": "MTNL",
+    "age": 22,
+    "gender": "Nữ",
+    "weight": 50.0,
+    "height": 175.0,
+    "goal": "weight_gain",
+    "preferred_cuisine": "vietnamese",
+    "dietary_restrictions": [],
+    "created_at": "2026-06-14 00:55:30",
+    "features": {
+        "bmi": 16.33,
+        "bmi_label": "Gầy",
+        "ideal_weight": {
+            "ideal_weight": 67.5,
+            "min_weight": 60.0,
+            "max_weight": 75.0
+        }
+    }
+}

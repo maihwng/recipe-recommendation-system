@@ -1,0 +1,4 @@
+﻿,Precision@5,Precision@10,NDCG@10,MRR@10,Dietary_Violation_Rate,Duplicate_Title_Rate,Avg_Latency_ms
+dense_faiss_only,0.75,0.725,0.593,0.825,0.095,0.02,30.05
+lexical_tfidf_only,0.72,0.71,0.6004,0.835,0.11,0.07,4.19
+hybrid_personalized,1.0,1.0,0.9548,1.0,0.0,0.0,143.72

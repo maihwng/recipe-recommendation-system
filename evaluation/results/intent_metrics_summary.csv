@@ -1,0 +1,9 @@
+﻿Metric,Score,Target,Pass
+Overall Exact Accuracy,1.0,0.85,True
+Goal Detection Accuracy,1.0,0.9,True
+Goal Macro-F1,1.0,0.9,True
+Ingredient Detection,1.0,0.9,True
+Flavor Detection,1.0,0.9,True
+Cooking Method Detection,1.0,0.9,True
+Meal Type Detection,1.0,0.95,True
+Negation/Exclusion Detection,1.0,0.9,True

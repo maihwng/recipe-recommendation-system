@@ -1,0 +1,61 @@
+﻿id,category,query,goal_correct,ingredient_correct,flavor_correct,cooking_correct,meal_correct,exclusion_correct,overall_correct,predicted_goal,expected_goal,predicted_ingredients,expected_ingredients,predicted_excluded,expected_excluded,confidence,method
+1,Weight Loss,Salad cho mục tiêu giảm cân,True,True,True,True,True,True,True,weight_loss,weight_loss,salad,salad,,,0.85,hybrid_rule_explicit
+2,Healthy,Ăn gì healthy hôm nay,True,True,True,True,True,True,True,healthy,healthy,,,,,0.85,hybrid_rule_explicit
+3,Weight Loss,Tôm luộc không béo,True,True,True,True,True,True,True,weight_loss,weight_loss,tôm,tôm,béo,béo,0.85,hybrid_rule_explicit
+4,Weight Loss,Gỏi xoài tôm không mỡ,True,True,True,True,True,True,True,weight_loss,weight_loss,xoài|tôm,xoài|tôm,,,0.85,hybrid_rule_explicit
+5,Weight Loss,Hấp gà cho fit body,True,True,True,True,True,True,True,weight_loss,weight_loss,gà,gà,,,0.85,hybrid_rule_explicit
+6,Healthy,Rau muống luộc với nước mắm,True,True,True,True,True,True,True,healthy,healthy,rau muống|nước mắm,rau muống|nước mắm,,,0.7217,sbert_classifier
+7,Weight Gain,Cơm chiên tôm cho tăng cân,True,True,True,True,True,True,True,weight_gain,weight_gain,tôm|cơm,cơm|tôm,,,0.85,hybrid_rule_explicit
+8,Weight Gain,Thịt bò nướng béo,True,True,True,True,True,True,True,weight_gain,weight_gain,thịt bò,thịt bò,,,0.7838,sbert_classifier
+9,Weight Gain,Gà rán có xốt béo,True,True,True,True,True,True,True,weight_gain,weight_gain,gà,gà,,,0.6698,sbert_classifier
+10,Weight Gain,Ăn gì để mập hơn,True,True,True,True,True,True,True,weight_gain,weight_gain,,,,,0.85,hybrid_rule_explicit
+11,Weight Gain,Bánh chiên phô mai nhiều năng lượng,True,True,True,True,True,True,True,weight_gain,weight_gain,phô mai|bánh,bánh|phô mai,,,0.85,sbert_classifier
+12,Healthy,Cơm gà vàng nước mắm,True,True,True,True,True,True,True,healthy,healthy,nước mắm|gà|cơm,cơm|gà|nước mắm,,,0.3027,default_healthy
+13,Healthy,Yến mạch và rau sống,True,True,True,True,True,True,True,healthy,healthy,yến mạch|rau sống,yến mạch|rau sống,,,0.8114,sbert_classifier
+14,Healthy,Nấm rơm luộc,True,True,True,True,True,True,True,healthy,healthy,nấm rơm,nấm rơm,,,0.4555,rule_soft
+15,Healthy,Đậu phụ hấp nước dừa,True,True,True,True,True,True,True,healthy,healthy,đậu phụ|nước dừa,đậu phụ|nước dừa,,,0.6458,sbert_classifier
+16,Healthy,Nước ép rau xanh tươi,True,True,True,True,True,True,True,healthy,healthy,rau xanh,rau xanh,,,0.7982,sbert_classifier
+17,Weight Loss,Salad giảm cân nhưng ngon,True,True,True,True,True,True,True,weight_loss,weight_loss,salad,salad,,,0.85,hybrid_rule_explicit
+18,Healthy,Món nấu lành mạnh dễ làm,True,True,True,True,True,True,True,healthy,healthy,,,,,0.85,hybrid_rule_explicit
+19,Ambiguous,Ăn gì hôm nay?,True,True,True,True,True,True,True,healthy,healthy,,,,,0.4118,default_healthy
+20,Ambiguous,Món nào hấp dẫn nhất,True,True,True,True,True,True,True,healthy,healthy,,,,,0.3907,default_healthy
+21,Ambiguous,Tôm,True,True,True,True,True,True,True,healthy,healthy,tôm,tôm,,,0.4586,default_healthy
+22,Ambiguous,Cay cay,True,True,True,True,True,True,True,healthy,healthy,,,,,0.4183,default_healthy
+23,Ambiguous,Cơm,True,True,True,True,True,True,True,healthy,healthy,cơm,cơm,,,0.3985,default_healthy
+24,Ambiguous,Gà nước mắm,True,True,True,True,True,True,True,healthy,healthy,nước mắm|gà,gà|nước mắm,,,0.4797,default_healthy
+25,Complex,"Tôm cay xào cho bữa trưa, tôi giảm cân",True,True,True,True,True,True,True,weight_loss,weight_loss,tôm,tôm,,,0.85,hybrid_rule_explicit
+26,Complex,"Gà chiên mật ong để tăng cân, nướng thơm",True,True,True,True,True,True,True,weight_gain,weight_gain,mật ong|gà,gà|mật ong,,,0.85,hybrid_rule_explicit
+27,Complex,Rau xào nước mắm chua ngọt cho sức khỏe,True,True,True,True,True,True,True,healthy,healthy,nước mắm|rau,rau|nước mắm,,,0.85,hybrid_rule_explicit
+28,Complex,"Bánh chiên, tôi muốn béo hơn, ăn cơm chiên",True,True,True,True,True,True,True,weight_gain,weight_gain,cơm|bánh,bánh|cơm,,,0.85,hybrid_rule_explicit
+29,Negation,"Hấp gà với rau muống, không ớt, giảm cân",True,True,True,True,True,True,True,weight_loss,weight_loss,rau muống|gà,gà|rau muống,ớt,ớt,0.85,hybrid_rule_explicit
+30,Complex,"Gỏi cuốn tôm, ngon, healthy, lunch",True,True,True,True,True,True,True,healthy,healthy,tôm,tôm,,,0.85,hybrid_rule_explicit
+31,Weight Loss,Ức gà áp chảo ít dầu cho bữa tối,True,True,True,True,True,True,True,weight_loss,weight_loss,ức gà,ức gà,,,0.85,hybrid_rule_explicit
+32,Weight Loss,Bữa sáng ăn kiêng với yến mạch và chuối,True,True,True,True,True,True,True,weight_loss,weight_loss,yến mạch|chuối,yến mạch|chuối,,,0.85,hybrid_rule_explicit
+33,Weight Loss,Món ít calo từ bí đỏ cho người giữ dáng,True,True,True,True,True,True,True,weight_loss,weight_loss,bí đỏ,bí đỏ,,,0.85,hybrid_rule_explicit
+34,Weight Loss,Thực đơn eat clean trưa nay có bông cải và trứng,True,True,True,True,True,True,True,weight_loss,weight_loss,bông cải|trứng,bông cải|trứng,,,0.85,hybrid_rule_explicit
+35,Weight Loss,Đồ ăn keto không tinh bột với cá hồi,True,True,True,True,True,True,True,weight_loss,weight_loss,cá hồi,cá hồi,,,0.85,hybrid_rule_explicit
+36,Weight Loss,Muốn xuống cân nhanh thì tối nay ăn gì,True,True,True,True,True,True,True,weight_loss,weight_loss,,,,,0.85,hybrid_rule_explicit
+37,Weight Loss,Canh nấm đậu hũ thanh nhẹ đốt mỡ,True,True,True,True,True,True,True,weight_loss,weight_loss,đậu hũ|nấm,nấm|đậu hũ,,,0.85,hybrid_rule_explicit
+38,Weight Loss,Nộm dưa leo cà rốt ít đường cho người diet,True,True,True,True,True,True,True,weight_loss,weight_loss,cà rốt|dưa leo,dưa leo|cà rốt,,,0.85,hybrid_rule_explicit
+39,Weight Gain,Sườn nướng mật ong cho người tập gym tăng cơ,True,True,True,True,True,True,True,weight_gain,weight_gain,mật ong|sườn,sườn|mật ong,,,0.85,hybrid_rule_explicit
+40,Weight Gain,Món ăn giàu đạm giúp lên ký hiệu quả,True,True,True,True,True,True,True,weight_gain,weight_gain,,,,,0.85,hybrid_rule_explicit
+41,Weight Gain,Bữa sáng nhiều calo với bánh mì trứng phô mai,True,True,True,True,True,True,True,weight_gain,weight_gain,bánh mì|phô mai|trứng,bánh mì|trứng|phô mai,,,0.85,hybrid_rule_explicit
+42,Weight Gain,Mì xào thịt bò cho người gầy muốn bồi bổ,True,True,True,True,True,True,True,weight_gain,weight_gain,thịt bò|mì,mì|thịt bò,,,0.85,hybrid_rule_explicit
+43,Weight Gain,Bữa trưa bulk nhiều protein với cá hồi nướng,True,True,True,True,True,True,True,weight_gain,weight_gain,cá hồi,cá hồi,,,0.85,hybrid_rule_explicit
+44,Weight Gain,Món khoai tây chiên phô mai béo ngậy,True,True,True,True,True,True,True,weight_gain,weight_gain,khoai tây|phô mai,khoai tây|phô mai,,,0.7041,sbert_classifier
+45,Weight Gain,Ăn gì buổi tối để nhanh lên cân,True,True,True,True,True,True,True,weight_gain,weight_gain,,,,,0.85,hybrid_rule_explicit
+46,Healthy,Cháo cá lóc gừng thanh mát cho bữa sáng,True,True,True,True,True,True,True,healthy,healthy,cá lóc|cháo|gừng,cháo|cá lóc|gừng,,,0.85,hybrid_rule_explicit
+47,Healthy,Gạo lứt trộn nấm hương và đậu phụ lành mạnh,True,True,True,True,True,True,True,healthy,healthy,đậu phụ|gạo lứt|nấm hương,gạo lứt|nấm hương|đậu phụ,,,0.85,hybrid_rule_explicit
+48,Healthy,Món cá hấp sả tốt cho tim mạch bữa tối,True,True,True,True,True,True,True,healthy,healthy,cá|sả,cá|sả,,,0.85,hybrid_rule_explicit
+49,Healthy,Sinh tố bơ chuối bổ dưỡng ăn vặt,True,True,True,True,True,True,True,healthy,healthy,bơ|chuối,bơ|chuối,,,0.85,hybrid_rule_explicit
+50,Healthy,Bún chả cá thanh đạm cho bữa trưa,True,True,True,True,True,True,True,healthy,healthy,cá|bún,bún|cá,,,0.85,hybrid_rule_explicit
+51,Negation,Cá kho tiêu không cay cho bữa tối,True,True,True,True,True,True,True,healthy,healthy,cá|tiêu,cá|tiêu,cay,cay,0.4883,default_healthy
+52,Negation,"Món xào với mực và cà chua, không hành không tỏi",True,True,True,True,True,True,True,healthy,healthy,cà chua|mực,mực|cà chua,hành|tỏi,hành|tỏi,0.3861,default_healthy
+53,Negation,Phở bò sáng nay không hành,True,True,True,True,True,True,True,healthy,healthy,bò|phở,phở|bò,hành,hành,0.2459,default_healthy
+54,Negation,Đồ ăn trưa lành mạnh kiêng tôm và không cay,True,True,True,True,True,True,True,healthy,healthy,,,cay|tôm,cay|tôm,0.85,hybrid_rule_explicit
+55,Negation,Bún xào rau củ không thịt heo cho bữa tối,True,True,True,True,True,True,True,healthy,healthy,rau củ|bún,bún|rau củ,thịt heo,thịt heo,0.2759,default_healthy
+56,WordBoundary,Cách làm món súp bí đỏ cho bữa sáng,True,True,True,True,True,True,True,healthy,healthy,bí đỏ,bí đỏ,,,0.685,sbert_classifier
+57,WordBoundary,Mình muốn ăn món gì đó thanh mát giải nhiệt,True,True,True,True,True,True,True,healthy,healthy,,,,,0.85,hybrid_rule_explicit
+58,Implicit,Đồ ăn nhẹ bụng đỡ ngấy cho người đang siết mỡ,True,True,True,True,True,True,True,weight_loss,weight_loss,,,,,0.85,hybrid_rule_explicit
+59,Implicit,Món gì nhiều năng lượng cho người ốm nhanh có thịt,True,True,True,True,True,True,True,weight_gain,weight_gain,thịt,thịt,,,0.6854,sbert_classifier
+60,Complex,Bữa trưa giảm cân với ức gà luộc không mỡ không cay,True,True,True,True,True,True,True,weight_loss,weight_loss,ức gà,ức gà,cay,cay,0.85,hybrid_rule_explicit

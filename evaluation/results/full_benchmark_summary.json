@@ -1,0 +1,73 @@
+{
+  "intent_detection": {
+    "total_queries": 60,
+    "overall_exact_accuracy": 1.0,
+    "goal_accuracy": 1.0,
+    "goal_macro_f1": 1.0,
+    "ingredient_accuracy": 1.0,
+    "flavor_accuracy": 1.0,
+    "cooking_method_accuracy": 1.0,
+    "meal_type_accuracy": 1.0,
+    "negation_exclusion_accuracy": 1.0
+  },
+  "retrieval_and_ranking": {
+    "dense_faiss_only": {
+      "Precision@5": 0.75,
+      "Precision@10": 0.725,
+      "NDCG@10": 0.593,
+      "MRR@10": 0.825,
+      "Dietary_Violation_Rate": 0.095,
+      "Duplicate_Title_Rate": 0.02,
+      "Avg_Latency_ms": 30.05
+    },
+    "lexical_tfidf_only": {
+      "Precision@5": 0.72,
+      "Precision@10": 0.71,
+      "NDCG@10": 0.6004,
+      "MRR@10": 0.835,
+      "Dietary_Violation_Rate": 0.11,
+      "Duplicate_Title_Rate": 0.07,
+      "Avg_Latency_ms": 4.19
+    },
+    "hybrid_personalized": {
+      "Precision@5": 1.0,
+      "Precision@10": 1.0,
+      "NDCG@10": 0.9548,
+      "MRR@10": 1.0,
+      "Dietary_Violation_Rate": 0.0,
+      "Duplicate_Title_Rate": 0.0,
+      "Avg_Latency_ms": 143.72
+    }
+  },
+  "meal_planner": {
+    "dish_diversity_7d": 1.0,
+    "daily_protein_diversity": 1.0,
+    "goal_alignment_rate": 1.0,
+    "meal_slot_appropriateness": 1.0,
+    "dietary_safety_rate": 1.0,
+    "mean_sustainability_score": 0.8483
+  },
+  "online_ltr_and_sustainability": {
+    "ltr_prior_weights": {
+      "popularity": 0.25,
+      "likes": 0.25,
+      "bookmarks": 0.15,
+      "sustainability": 0.25,
+      "simplicity": 0.1
+    },
+    "ltr_adapted_weights": {
+      "popularity": 0.2835,
+      "likes": 0.2766,
+      "bookmarks": 0.1021,
+      "sustainability": 0.3263,
+      "simplicity": 0.0115
+    },
+    "weight_l1_shift": 0.2728,
+    "unseen_liked_style_avg_boost": 0.0156,
+    "unseen_disliked_style_avg_boost": -0.0431,
+    "preference_separation_margin": 0.0586,
+    "direct_dislike_demotion_avg": -0.2375,
+    "sustainability_plant_avg": 0.9023,
+    "sustainability_fried_avg": 0.6273
+  }
+}

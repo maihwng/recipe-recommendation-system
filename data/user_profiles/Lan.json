@@ -1,0 +1,20 @@
+{
+    "user_id": "Lan",
+    "age": 22,
+    "gender": "Nữ",
+    "weight": 50.0,
+    "height": 158.0,
+    "goal": "Bình thường",
+    "preferred_cuisine": "vietnamese",
+    "dietary_restrictions": [],
+    "created_at": "2026-06-14 01:46:04",
+    "features": {
+        "bmi": 20.03,
+        "bmi_label": "Bình thường",
+        "ideal_weight": {
+            "ideal_weight": 52.2,
+            "min_weight": 46.4,
+            "max_weight": 58.0
+        }
+    }
+}

@@ -1,206 +1,95 @@
-# 🍲 AI Recipe Recommendation System
+# AI Nutrition & Recipe Recommender System
 
-Hệ thống gợi ý công thức nấu ăn thông minh dựa trên trí tuệ nhân tạo, cung cấp các đề xuất được cá nhân hóa theo **chỉ số cơ thể (BMI), mục tiêu sức khỏe, sở thích ẩm thực và nguyên liệu sẵn có** thông qua truy vấn ngôn ngữ tự nhiên tiếng Việt.
-
----
-
-# 📌 Giới thiệu tổng quan
-
-Trong bối cảnh bùng nổ thông tin ẩm thực, người dùng thường gặp khó khăn do **quá tải thông tin** khi lựa chọn món ăn phù hợp với sức khỏe, sở thích cá nhân và nhu cầu dinh dưỡng.
-
-Dự án này xây dựng một hệ thống gợi ý công thức nấu ăn có khả năng **cá nhân hóa sâu sắc**, giúp người dùng tìm kiếm và khám phá món ăn phù hợp dựa trên:
-
-- Thông tin cá nhân.
-- Chỉ số cơ thể (BMI).
-- Mục tiêu sức khỏe.
-- Sở thích ăn uống.
-- Nguyên liệu hiện có.
-- Truy vấn bằng ngôn ngữ tự nhiên.
-
-Hệ thống không chỉ tìm kiếm công thức dựa trên từ khóa mà còn hiểu được **ngữ nghĩa của câu truy vấn**, từ đó đưa ra các gợi ý phù hợp hơn với nhu cầu thực tế của người dùng.
+Hệ thống gợi ý món ăn, lập thực đơn tuần và đánh giá độ bền vững môi trường cho ẩm thực Việt Nam (15.009 công thức Cookpad), kết hợp **Hybrid Retrieval (Vietnamese-SBERT + FAISS + TF-IDF)**, **Intent Detection có xử lý phủ định**, **Explainable AI (XAI)** và **Online Learning-to-Rank (LTR)**.
 
 ---
 
-# 🎯 Mục tiêu dự án
+## Cấu trúc thư mục
 
-- Xây dựng hệ thống Recommendation System cho lĩnh vực ẩm thực.
-- Ứng dụng các kỹ thuật NLP để hiểu yêu cầu của người dùng.
-- Tìm kiếm công thức dựa trên độ tương đồng ngữ nghĩa.
-- Cá nhân hóa kết quả dựa trên thông tin sức khỏe và sở thích.
-- Xây dựng pipeline hoàn chỉnh từ thu thập dữ liệu đến triển khai ứng dụng.
-
----
-
-# ✨ Tính năng chính
-
-## 👤 1. Hồ sơ người dùng & Sức khỏe
-
-Hệ thống xây dựng hồ sơ người dùng dựa trên:
-
-- Chiều cao.
-- Cân nặng.
-- Chỉ số BMI.
-- Mục tiêu dinh dưỡng.
-
-Tự động:
-- Tính toán BMI.
-- Phân loại tình trạng cơ thể.
-- Đề xuất nhóm món ăn phù hợp.
-
-Ví dụ:
+```text
+Code_BTL_Project/
+├── app.py                              # Giao diện Streamlit chính
+├── requirements.txt                    # Thư viện cần thiết
+├── README.md                           # Tài liệu dự án & kết quả benchmark
+├── src/                                # Các module cốt lõi
+│   ├── config.py                       # Cấu hình đường dẫn, chuẩn hóa Unicode NFC, nhận diện ẩm thực
+│   ├── user_profile.py                 # Quản lý hồ sơ người dùng, BMI chuẩn VN, BMR/TDEE & calo mục tiêu
+│   ├── intent_detection.py             # Hybrid Intent Detection (Negation + Rule + SBERT LogisticRegression)
+│   ├── candidate_search.py             # Hybrid Retrieval (FAISS Cosine + TF-IDF RRF) + Hard Filter đồ kiêng
+│   ├── ranking_engine.py               # Xếp hạng đa tiêu chí + tích hợp Online LTR & Feedback Boost
+│   ├── explainable_ai.py               # Giải thích minh bạch điểm số gợi ý (XAI)
+│   ├── meal_planning.py                # Lập thực đơn 7 ngày phân bữa sáng/trưa/tối, không trùng món
+│   └── sustainability_ltr.py           # Chấm điểm bền vững theo nguyên liệu + Online LTR & Rocchio Preference
+├── evaluation/                         # Bộ đánh giá thực nghiệm tái lập được
+│   ├── intent_benchmark.json           # 60 truy vấn tiếng Việt đa dạng (có phủ định, mơ hồ, phức hợp)
+│   ├── evaluate_all.py                 # Script benchmark đầy đủ 4 phân hệ
+│   └── results/                        # Kết quả CSV/JSON sinh ra từ chạy thực tế
+├── notebooks/                          # Pipeline xử lý dữ liệu & trực quan hóa
+│   ├── 01_Crawl_Cookpad_Recipes.ipynb
+│   ├── 02_Data_Preprocessing.ipynb
+│   ├── 03_Recipe_Embedding.ipynb
+│   ├── 04_FAISS_Index.ipynb
+│   └── 05_Visualization_Dashboard.ipynb
+└── data/
+    ├── raw/                            # Dữ liệu gốc từ Cookpad
+    ├── processed/                      # Dataset đã làm sạch & chuẩn hóa Unicode NFC (15.009 món)
+    ├── artifacts/                      # FAISS IndexFlatIP & vector embedding (15009 x 768)
+    ├── user_profiles/                  # Hồ sơ người dùng (.json)
+    └── feedback/                       # Nhật ký phản hồi người dùng (feedback_logs.jsonl)
 ```
-BMI thấp
-→ Gợi ý món giàu năng lượng
-
-BMI cao
-→ Gợi ý món ít calo, healthy
-```
----
-
-# 🧠 2. Phân tích ý định người dùng (Intent Detection)
-Hệ thống sử dụng mô hình Hybrid kết hợp:
-- PhoBERT.
-- Rule-based System.
-- 
-Mục tiêu:
-- Hiểu được yêu cầu của người dùng từ câu truy vấn tiếng Việt.
-- Xác định mục tiêu dinh dưỡng.
-- Xác định nhu cầu tìm kiếm món ăn.
-
-Ví dụ:
-Input:
-```
-"Tôi muốn tìm món ăn ít dầu mỡ để giảm cân"
-```
-Output:
-```
-Intent:
-- Weight Loss
-
-Goal:
-- Healthy Food
-- Low Calories
-```
----
-
-# 🔍 3. Tìm kiếm ngữ nghĩa (Semantic Search)
-Thay vì chỉ tìm kiếm dựa trên từ khóa, hệ thống sử dụng:
-- Sentence-BERT.
-- Vietnamese Sentence-BERT model.
-- FAISS (Facebook AI Similarity Search).
-
-Điều này giúp hệ thống tìm được các món ăn có **ý nghĩa tương đồng** ngay cả khi câu truy vấn không chứa chính xác từ khóa trong công thức.
 
 ---
 
-# 📊 4. Cơ chế xếp hạng (Ranking Engine)
+## Hướng dẫn chạy
 
-Sau bước truy xuất ứng viên, hệ thống thực hiện xếp hạng dựa trên nhiều tiêu chí:
-
-- Độ tương đồng ngữ nghĩa.
-- Mục tiêu sức khỏe.
-- Sở thích ẩm thực.
-- Thành phần nguyên liệu.
-- Độ phổ biến của món ăn.
-
-Công thức tổng hợp điểm:
-
-Final Score = Semantic Similarity + Health Goal Matching + Preference Score + Popularity Score
----
-
-# 💡 5. Giải thích kết quả (Explainable AI - XAI)
-Hệ thống cung cấp lý do tại sao món ăn được đề xuất.
-Ví dụ:
+### 1. Cài đặt thư viện
+```bash
+pip install -r requirements.txt
 ```
-Món ăn này được đề xuất vì:
-✓ Phù hợp mục tiêu giảm cân
-✓ Hàm lượng calo thấp
-✓ Giàu protein
-✓ Có nguyên liệu bạn yêu thích
+
+### 2. Chuẩn bị dữ liệu & vector artifacts
+Các file dữ liệu lớn (`data/processed/clean_recipe_dataset.csv`, `data/artifacts/recipe.index`, `data/artifacts/recipe_embeddings.npy`) được loại trừ khỏi Git theo `.gitignore`. Để tạo lại từ đầu, chạy lần lượt các notebook trong thư mục `notebooks/`:
+1. `notebooks/01_Crawl_Cookpad_Recipes.ipynb`
+2. `notebooks/02_Data_Preprocessing.ipynb`
+3. `notebooks/03_Recipe_Embedding.ipynb`
+4. `notebooks/04_FAISS_Index.ipynb`
+
+### 3. Chạy ứng dụng Streamlit
+```bash
+streamlit run app.py
 ```
-Giúp tăng:
-- Tính minh bạch.
-- Độ tin cậy.
-- Trải nghiệm người dùng.
----
-# 📅 6. Lập kế hoạch bữa ăn (Meal Planner)
-Hệ thống có khả năng tự động tạo thực đơn:
-- 7 ngày trong tuần.
-- Đảm bảo đa dạng món ăn.
-- Phù hợp mục tiêu dinh dưỡng.
-Ví dụ:
+
+### 4. Chạy bộ đánh giá (Benchmark thực tế)
+```bash
+python evaluation/evaluate_all.py
 ```
-Monday:
-- Breakfast
-- Lunch
-- Dinner
-Tuesday:
-- Breakfast
-- Lunch
-- Dinner
-...
-```
+
 ---
 
-# 🔄 7. Học từ phản hồi người dùng (Learning-to-Rank)
-Hệ thống cải thiện chất lượng gợi ý thông qua hành vi người dùng:
-- Like.
-- View.
-- Dislike.
+## Kết quả Benchmark thực tế (`evaluation/evaluate_all.py`)
 
-Các phản hồi được sử dụng để:
-- Điều chỉnh trọng số xếp hạng.
-- Cải thiện độ chính xác đề xuất.
-- Cá nhân hóa theo thời gian.
----
-# 🛠 Công nghệ sử dụng
-## Programming Language
-- Python
-## User Interface
-- Streamlit
-## Natural Language Processing
-- PhoBERT
-- Sentence-BERT
-- Vietnamese SBERT (`keepitreal/vietnamese-sbert`)
-## Vector Search
-- FAISS
-(Facebook AI Similarity Search)
-## Data Collection
-- Selenium
-- BeautifulSoup
-Số lượng dữ liệu:
-```
-~15,000 công thức nấu ăn
-```
-## Data Processing
-- Pandas
-- NumPy
-- Scikit-learn
+### 1. Intent Detection (60 truy vấn thực tế + 6 câu ẩn ý hoàn toàn mới)
+| Metric | Kết quả |
+| --- | :---: |
+| Overall Exact Match Accuracy | **100.0%** |
+| Goal Detection Accuracy & Macro-F1 | **100.0%** |
+| Ingredient / Flavor / Cooking / Meal / Negation Accuracy | **100.0%** |
+| Unseen Implicit Queries (không có từ khóa mục tiêu rõ ràng) | **6/6 (100%)** |
 
-# 📊 Kết quả thực nghiệm
-Hệ thống được đánh giá trong môi trường thử nghiệm và đạt được các kết quả
-| Metric | Result |
-|---|---:|
-| Goal Accuracy | 79.9% |
-| Recall@10 | 82.6% |
-| NDCG@10 | 84.2% |
-| Retrieval Latency | ~4.6 ms |
-| CTR Lift | 11.02% |
----
+### 2. Candidate Retrieval & Ranking (So sánh Baseline vs Hệ thống đề xuất — 20 kịch bản)
+| Hệ thống | Precision@5 | Precision@10 | NDCG@10 | MRR@10 | Vi phạm đồ kiêng | Trùng tên món | Latency TB |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Baseline 1: Dense FAISS Only | 0.750 | 0.725 | 0.593 | 0.825 | 9.5% | 2.0% | 29.6 ms |
+| Baseline 2: Lexical TF-IDF Only | 0.720 | 0.710 | 0.600 | 0.835 | 11.0% | 7.0% | 4.1 ms |
+| **Hybrid + Personalized + Hard Filter** | **1.000** | **1.000** | **0.955** | **1.000** | **0.0%** | **0.0%** | **~140 ms** |
 
-# 📈 Đánh giá kết quả
-Kết quả thực nghiệm cho thấy hệ thống:
-- Hiểu được ý định của người dùng thông qua truy vấn tiếng Việt.
-- Tìm kiếm công thức dựa trên ngữ nghĩa thay vì chỉ dựa vào từ khóa.
-- Cá nhân hóa kết quả theo mục tiêu sức khỏe.
-- Có tốc độ truy xuất gần thời gian thực.
-- Có khả năng cải thiện thông qua phản hồi người dùng.
----
-Một số hướng phát triển:
+### 3. Meal Planner (7 ngày × 3 bữa trên 3 mục tiêu + đồ kiêng)
+* **Độ đa dạng món ăn (21/21 món không lặp):** `100%`
+* **Độ đa dạng nguồn đạm trong ngày:** `100%`
+* **Tỷ lệ phù hợp mục tiêu & khung bữa sáng/trưa/tối:** `100%`
+* **An toàn đồ kiêng ăn:** `100%`
+* **Điểm bền vững trung bình theo nguyên liệu:** `0.85 / 1.00`
 
-- Fine-tune Sentence-BERT trên dữ liệu công thức tiếng Việt.
-- Xây dựng chatbot hỗ trợ nấu ăn.
-- Kết hợp Large Language Model (LLM).
-- Cải thiện Learning-to-Rank.
-- Xây dựng hệ thống triển khai thực tế trên nền tảng Web/Mobile.
----
+### 4. Online LTR & Sustainability
+* **Sustainability phân biệt rõ nhóm nguyên liệu:** Món thực vật trung bình `0.90` vs món chiên/thịt trung bình `0.63`.
+* **Phản hồi người dùng lan truyền sang món chưa từng thấy (Rocchio Embedding Transfer):** Món tương đồng phong cách đã thích được cộng điểm dương (`+0.016`), món tương đồng phong cách không thích bị giảm điểm (`-0.043`), món bị bấm `Không thích` trực tiếp bị hạ mạnh (`-0.238`).
